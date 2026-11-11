@@ -67,7 +67,7 @@ The formatting_rules in SKILL.md (MathJax, center-alignment) apply here too. Mod
 #separator:tab
 #html:true
 #tags column:3
-What is the time complexity of binary search?	O(log n)	ai-generated
-When an integral contains <anki-mathjax>\sqrt{a^2-x^2}</anki-mathjax>, what's my next step?	Substitute <anki-mathjax>x = a\sin\theta</anki-mathjax>	ai-generated
+Binary search: what is its time complexity?	O(log n)	ai-generated
+Integration: when an integral contains <anki-mathjax>\sqrt{a^2-x^2}</anki-mathjax>, what's my next step?	Substitute <anki-mathjax>x = a\sin\theta</anki-mathjax>	ai-generated
 ```
 </example>

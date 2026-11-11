@@ -3,7 +3,7 @@ name: "anki-flashcard"
 description: "Generates or updates Anki flashcards, and reviews red-flagged cards that need edits. Do not trigger on questions about how Anki works, how to install it, or whether to use spaced repetition."
 ---
 
-Last reviewed: 2026-11-01 (red-flag review no longer skips notes edited today: the routing query is plain `flag:1`; earlier, 2026-10-31: red-flag splits: every card split off a flagged note is a new note and goes through dedup_check after verification; earlier, 2026-10-29: a process, like a list, is identified by a threshold: more than three steps / more than three elements; earlier, 2026-10-23: multi-step processes also get one overview card listing all steps in order; earlier, 2026-10-13: processes/algorithms now get "what should I do next?" cards, one per step, replacing the separate Math rule; earlier, 2026-10-12: overlap tags now name the shared concept: `overlap::<what>`; earlier, 2026-10-11: non-interactive runs: the skill never asks or waits for approval — deck, OVERLAP and edit decisions are defaulted and reported afterward; earlier, 2026-09-25: token cuts: batched judge calls capped at 5 cards with a mechanical per-rule line check and a bounded N/A, lean `card-judge` type, drafter-emitted search terms, explicit models, continuation over respawn, rules passed by path with judge and drafter role guards, a bounded second pool for orphan/connector cards; a single discovered file now also goes through a file-agent; 2nd round: MCP-mode generation runs also review red-flagged cards; 3rd round: foreground agent waits, no polling)
+Last reviewed: 2026-11-11 (card examples match the short-label signpost rule and the definition-card exemption; earlier, 2026-11-01: red-flag review no longer skips notes edited today: the routing query is plain `flag:1`; earlier, 2026-10-31: red-flag splits: every card split off a flagged note is a new note and goes through dedup_check after verification; earlier, 2026-10-29: a process, like a list, is identified by a threshold: more than three steps / more than three elements; earlier, 2026-10-23: multi-step processes also get one overview card listing all steps in order; earlier, 2026-10-13: processes/algorithms now get "what should I do next?" cards, one per step, replacing the separate Math rule; earlier, 2026-10-12: overlap tags now name the shared concept: `overlap::<what>`; earlier, 2026-10-11: non-interactive runs: the skill never asks or waits for approval — deck, OVERLAP and edit decisions are defaulted and reported afterward; earlier, 2026-09-25: token cuts: batched judge calls capped at 5 cards with a mechanical per-rule line check and a bounded N/A, lean `card-judge` type, drafter-emitted search terms, explicit models, continuation over respawn, rules passed by path with judge and drafter role guards, a bounded second pool for orphan/connector cards; a single discovered file now also goes through a file-agent; 2nd round: MCP-mode generation runs also review red-flagged cards; 3rd round: foreground agent waits, no polling)
 Target model: Claude Sonnet 5.0 — set effort to "medium" (low for bulk simple decks, high only for novel derivations)
 
 <routing>
@@ -62,18 +62,18 @@ Example 1 — math, situation→next-step with the cue named:
 
 Source note: "Integration by parts: ∫u dv = uv − ∫v du. Use when integrand is a product like x·eˣ."
 
-- Bad front: "What is the integration by parts formula?" (raw fact; trains recall of a formula, not recognition of when to use it)
-- Good card 1 — Front: "Integrating a product of a polynomial and an exponential (e.g. <anki-mathjax>\int x e^x\,dx</anki-mathjax>) — what's my next step?" Back: "Integration by parts, with <anki-mathjax>u</anki-mathjax> = the polynomial (it dies under differentiation)."
-- Good card 2 (definition card, separate) — Front: "In integration by parts, <anki-mathjax>\int u\,dv</anki-mathjax> = ?" Back: "<anki-mathjax>uv - \int v\,du</anki-mathjax>"
+- Bad: only the formula card, "Integration by parts: what is the formula?" (the source's "use when integrand is a product" goes uncarded, so nothing trains recognizing when to use the method)
+- Good card 1 — Front: "Integration: a product of a polynomial and an exponential (e.g. <anki-mathjax>\int x e^x\,dx</anki-mathjax>) — what's my next step?" Back: "Integration by parts, with <anki-mathjax>u</anki-mathjax> = the polynomial (it dies under differentiation)."
+- Good card 2 (definition card, separate) — Front: "Integration by parts: <anki-mathjax>\int u\,dv</anki-mathjax> = ?" Back: "<anki-mathjax>uv - \int v\,du</anki-mathjax>"
 
 Example 2 — dense concept note, atomized + signposted:
 
 Source note: "Competitive inhibitors bind the active site, raise Km, Vmax unchanged; overcome by more substrate."
 
 - Bad card — Front: "Describe competitive inhibition." Back: (the whole note) — one card, four ideas, no single correct answer.
-- Good card 1 — Front: "In enzyme kinetics, where does a competitive inhibitor bind?" Back: "The active site."
-- Good card 2 — Front: "In enzyme kinetics, what happens to Km and Vmax under competitive inhibition?" Back: "Km rises, Vmax unchanged."
-- Good card 3 (why/when intuition) — Front: "In enzyme kinetics, why does adding more substrate overcome competitive inhibition?" Back: "Substrate and inhibitor compete for the same active site, so excess substrate outcompetes the inhibitor."
+- Good card 1 — Front: "Enzyme kinetics: where does a competitive inhibitor bind?" Back: "The active site."
+- Good card 2 — Front: "Enzyme kinetics: what happens to Km and Vmax under competitive inhibition?" Back: "Km rises, Vmax unchanged."
+- Good card 3 (why/when intuition) — Front: "Enzyme kinetics: why does adding more substrate overcome competitive inhibition?" Back: "Substrate and inhibitor compete for the same active site, so excess substrate outcompetes the inhibitor."
 </card_examples>
 
 <formatting_rules>
